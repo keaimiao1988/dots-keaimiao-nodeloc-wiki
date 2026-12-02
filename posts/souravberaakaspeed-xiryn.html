@@ -35,6 +35,15 @@
     font-size: clamp(38px, 8vw, 56px); line-height: 1.15; margin: 0 0 16px; color: #ffffff;
     letter-spacing: -.01em; font-weight: 700;
   }
+  /* ===== 标题左侧官方图标（OpenAI 官方主视觉裁切，源文件 assets/app-icon.png） ===== */
+  .title-row { display: flex; align-items: center; gap: 14px; }
+  .hero .title-row { justify-content: center; margin: 0 0 16px; }
+  .hero .title-row h1 { margin: 0; }
+  .app-icon { flex: none; object-fit: cover; border-radius: 22%; }
+  .hero .app-icon { width: 54px; height: 54px; }
+  article.post .title-row { margin: 0 0 12px; }
+  article.post .title-row h1 { margin: 0; }
+  article.post .app-icon { width: 42px; height: 42px; }
   .hero .tagline { font-size: 17px; color: #d6d6d6; margin: 0 auto 26px; max-width: 640px; }
   .hero .statusbar {
     display: inline-flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center;
@@ -187,7 +196,10 @@
   <a class="backlink" href="../index.html#card-souravberaakaspeed-xiryn">← 返回首页</a>
   <article class="post">
     <p class="kicker">NO.019 // Open Alternatives</p>
-    <h1 class="repo">SouravBeraAkaSpeed/xiryn</h1>
+    <div class="title-row">
+      <img class="app-icon" src="../assets/app-icon.png" alt="OpenAI Dots 官方标志：戴贝雷帽的蓝色黏土圆点" width="42" height="42">
+      <h1 class="repo">SouravBeraAkaSpeed/xiryn</h1>
+    </div>
     <p class="meta">分类：开源平替 · 同类替代产品 · 数据日期：2026-12-02</p>
     <div class="statbar">
       <div class="stat"><div class="k">Stars</div><div class="v">445</div></div>

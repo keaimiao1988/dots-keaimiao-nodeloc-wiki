@@ -35,6 +35,15 @@
     font-size: clamp(38px, 8vw, 56px); line-height: 1.15; margin: 0 0 16px; color: #ffffff;
     letter-spacing: -.01em; font-weight: 700;
   }
+  /* ===== 标题左侧官方图标（OpenAI 官方主视觉裁切，源文件 assets/app-icon.png） ===== */
+  .title-row { display: flex; align-items: center; gap: 14px; }
+  .hero .title-row { justify-content: center; margin: 0 0 16px; }
+  .hero .title-row h1 { margin: 0; }
+  .app-icon { flex: none; object-fit: cover; border-radius: 22%; }
+  .hero .app-icon { width: 54px; height: 54px; }
+  article.post .title-row { margin: 0 0 12px; }
+  article.post .title-row h1 { margin: 0; }
+  article.post .app-icon { width: 42px; height: 42px; }
   .hero .tagline { font-size: 17px; color: #d6d6d6; margin: 0 auto 26px; max-width: 640px; }
   .hero .statusbar {
     display: inline-flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center;
@@ -187,7 +196,10 @@
   <a class="backlink" href="../index.html#card-openai-dots-overview-2026-12-01">← 返回首页</a>
   <article class="post">
     <p class="kicker">Overview // 总览帖</p>
-    <h1>OpenAI Dots 调研：Muse 三周后，OpenAI 的回答</h1>
+    <div class="title-row">
+      <img class="app-icon" src="../assets/app-icon.png" alt="OpenAI Dots 官方标志：戴贝雷帽的蓝色黏土圆点" width="42" height="42">
+      <h1>OpenAI Dots 调研：Muse 三周后，OpenAI 的回答</h1>
+    </div>
     <p class="meta">发布于 2026-12-01 · 最后更新 2026-12-02 · 调研范围：GitHub 公开仓库 + 官方公告 · 入选项目 44 个（另附同名排除清单）</p>
 
     <p class="lede">2026 年 9 月 29 日，OpenAI 在 DevDay 2026 上发布了 Dots——ChatGPT 内的常驻型（always-on）个人 AI 智能体。这一天距离 Meta 发布同类产品 Muse（2026-09-08）正好三周，媒体的标题直接写成「OpenAI launches Dots, its Muse competitor」。但两家公司的开源策略截然不同：Meta 至少为 Muse 开源了 Gadget SDK，而 OpenAI 为 Dots 开源的仓库数量是零。本文基于 2026-12-02 对 GitHub 的多关键词检索与官方公告核验，梳理 Dots 的产品身份与商业节奏，并盘点全部长在民间的社区生态：入选 44 个项目，每个项目在本站都有一篇单独的帖子。</p>
