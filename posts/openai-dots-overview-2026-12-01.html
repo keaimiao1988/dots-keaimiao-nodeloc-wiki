@@ -188,9 +188,9 @@
   <article class="post">
     <p class="kicker">Overview // 总览帖</p>
     <h1>OpenAI Dots 调研：Muse 三周后，OpenAI 的回答</h1>
-    <p class="meta">发布于 2026-12-01 · 最后更新 2026-12-01（晚间多引擎复检） · 调研范围：GitHub 公开仓库 + 官方公告 · 入选项目 34 个（另附同名排除清单）</p>
+    <p class="meta">发布于 2026-12-01 · 最后更新 2026-12-02 · 调研范围：GitHub 公开仓库 + 官方公告 · 入选项目 40 个（另附同名排除清单）</p>
 
-    <p class="lede">2026 年 9 月 29 日，OpenAI 在 DevDay 2026 上发布了 Dots——ChatGPT 内的常驻型（always-on）个人 AI 智能体。这一天距离 Meta 发布同类产品 Muse（2026-09-08）正好三周，媒体的标题直接写成「OpenAI launches Dots, its Muse competitor」。但两家公司的开源策略截然不同：Meta 至少为 Muse 开源了 Gadget SDK，而 OpenAI 为 Dots 开源的仓库数量是零。本文基于 2026-12-01 对 GitHub 的多关键词检索与官方公告核验，梳理 Dots 的产品身份与商业节奏，并盘点全部长在民间的社区生态：入选 34 个项目，每个项目在本站都有一篇单独的帖子。</p>
+    <p class="lede">2026 年 9 月 29 日，OpenAI 在 DevDay 2026 上发布了 Dots——ChatGPT 内的常驻型（always-on）个人 AI 智能体。这一天距离 Meta 发布同类产品 Muse（2026-09-08）正好三周，媒体的标题直接写成「OpenAI launches Dots, its Muse competitor」。但两家公司的开源策略截然不同：Meta 至少为 Muse 开源了 Gadget SDK，而 OpenAI 为 Dots 开源的仓库数量是零。本文基于 2026-12-02 对 GitHub 的多关键词检索与官方公告核验，梳理 Dots 的产品身份与商业节奏，并盘点全部长在民间的社区生态：入选 40 个项目，每个项目在本站都有一篇单独的帖子。</p>
 
     <h2>一、产品身份与时间线</h2>
     <p>Dots 不是新模型，而是 ChatGPT 内的一个产品形态。官方原话：「Dots are remarkably capable, always-on agents built to handle everything.」每个 dot 有自己的名字与卡通形象（爱心、青蛙、戴贝雷帽的云朵等）、自己的云电脑与浏览器；你关掉聊天窗口，它仍在后台朝你设定的目标推进工作，并从你的反馈中学习偏好。</p>
@@ -223,9 +223,9 @@
     <p>开发者与 dot 打交道的公开通道，是 ChatGPT 插件 / MCP 连接器体系。这决定了 Dots 社区生态的构成与 Muse 篇完全不同：没有「官方区」，主力是三类——把真实 dot 桥接成 API 的小工具、给 dot 用的技能 / 工作流 / 聚合列表、以及数量庞大的开源「平替」复刻。</p>
 
     <h2>六、社区生态三大类概览</h2>
-    <p><strong>对接 / 桥接类（6 个）</strong>：Dots 没有公开 API，社区的办法是把用户自己账号里的 dot「唤醒」并转成标准接口，或给 dot 增加微信、飞书等新入口。头部项目 <a href="pluviobyte-dot2api.html">Pluviobyte/dot2api</a>（216★）走的是公开 MCP 2.0 连接器与 Events 协议，不逆向网页接口、不碰用户凭据——这与 Muse 生态里 muse2api 的逆向路线形成鲜明对照。</p>
-    <p><strong>技能 / 聚合类（8 个）</strong>：从给 agent 用的 LinkedIn 自动投递技能，到发布当天 17:16 UTC 就创建好的 awesome 列表，再到为 dot 准备的 Obsidian 第二大脑模板。这一类体量不大，但创建时间戳本身就是社区反应速度的证据。</p>
-    <p><strong>开源平替类（19 个）+ 周边（1 个）</strong>：这是 Dots 生态里数量与热度最大的一类。发布当天数小时内，Hacker News 上就出现了开源复刻；此后两个月，大量既有个人智能体项目把「OpenAI Dots」加入自我定位。<a href="anil-matcha-suparagent.html">suparagent</a>（7233★）、<a href="copilotkit-opendots.html">CopilotKit/OpenDots</a>（6833★）、<a href="modelflare-ai-anymodelbot.html">AnyModelBot</a>（5318★）领跑，但要注意：suparagent 与 AnyModelBot 的高星主要来自自身先发积累，并非 Dots 带来的热度。其中 CopilotKit/OpenDots 与 <a href="composio-community-open-dot.html">composio-community/open-dot</a>（737★）都是发布当天数小时内创建的项目（详见第八节的时间戳），由知名开源团队 CopilotKit 出品的 OpenDots 现已停止维护、并入其 OpenBot 平台；这两项是本次复检补入后的口径。周边类的 <a href="blairjordan-codachi.html">codachi</a>（223★）创建于 2022 年，与 Dots 关系较弱，单独标注。</p>
+    <p><strong>对接 / 桥接类（9 个）</strong>：Dots 没有公开 API，社区的办法是把用户自己账号里的 dot「唤醒」并转成标准接口，或给 dot 增加微信、飞书等新入口。头部项目 <a href="pluviobyte-dot2api.html">Pluviobyte/dot2api</a>（216★）走的是公开 MCP 2.0 连接器与 Events 协议，不逆向网页接口、不碰用户凭据——这与 Muse 生态里 muse2api 的逆向路线形成鲜明对照。</p>
+    <p><strong>技能 / 聚合类（10 个）</strong>：从给 agent 用的 LinkedIn 自动投递技能，到发布当天 17:16 UTC 就创建好的 awesome 列表，再到为 dot 准备的 Obsidian 第二大脑模板。这一类体量不大，但创建时间戳本身就是社区反应速度的证据。</p>
+    <p><strong>开源平替类（20 个）+ 周边（1 个）</strong>：这是 Dots 生态里数量与热度最大的一类。发布当天数小时内，Hacker News 上就出现了开源复刻；此后两个月，大量既有个人智能体项目把「OpenAI Dots」加入自我定位。<a href="anil-matcha-suparagent.html">suparagent</a>（7243★）、<a href="copilotkit-opendots.html">CopilotKit/OpenDots</a>（6843★）、<a href="modelflare-ai-anymodelbot.html">AnyModelBot</a>（5323★）领跑，但要注意：suparagent 与 AnyModelBot 的高星主要来自自身先发积累，并非 Dots 带来的热度。其中 CopilotKit/OpenDots 与 <a href="composio-community-open-dot.html">composio-community/open-dot</a>（737★）都是发布当天数小时内创建的项目（详见第八节的时间戳），由知名开源团队 CopilotKit 出品的 OpenDots 现已停止维护、并入其 OpenBot 平台；这两项是本次复检补入后的口径。2026-12-02 每日更新又补入 6 个项目：桥接类新增 rokrokss/apps-of-dots（Discord / Telegram / WhatsApp / Reddit 四入口）、qybaihe/botark（多智能体桌面工作台）与 personalagentproxy/proxy（统一接入层），技能类新增 feder-cr/awesome-dots（发布当天创建的第三份清单）与 serenakeyitan/agent-org-chart（194★，可导入 Dots 的团队结构模板），平替类新增 leepokai/Codync（2,579★，全站第三）。周边类的 <a href="blairjordan-codachi.html">codachi</a>（223★）创建于 2022 年，与 Dots 关系较弱，单独标注。</p>
 
     <h2>七、撞名甄别：dots2api 与 dots.ai</h2>
     <p class="warn">最容易误入的一个：<strong>Wing900/dots2api</strong>（23★）。名字与对接 OpenAI Dot 的 dot2api / dots2api 撞车，但经 README 核验，它封装的是 <strong>dots.ai</strong>——另一家与 OpenAI 无关的 AI 服务（扫码 / 手机号登录、中文社区），创建于 2026-04-28，早于 OpenAI Dots 发布。它<strong>不算入选项目</strong>。务必区分三者：Pluviobyte/dot2api（对接 OpenAI Dot，入选 NO.001）、yelixir-dev/dots2api（对接 OpenAI Dot，入选 NO.005）、Wing900/dots2api（封装 dots.ai，排除）。</p>
@@ -233,17 +233,17 @@
 
     <h2>八、结论与观察</h2>
     <p><strong>第一，官方不开源，生态反而更「正」。</strong>因为没有逆向接口的必要——OpenAI 留下的公开通道是插件与 MCP 连接器，对接类头部项目明确以「不逆向、不碰凭据」为卖点。这与 Muse 生态里逆向封装领跑的格局恰成对照：生态的合规程度，由官方留的口子决定。</p>
-    <p><strong>第二，平替的声量就是品类的共识。</strong>17 个明示对标的开源替代、发布数小时内出现的复刻与 awesome 列表，说明「常驻个人智能体」已从一个产品功能变成一个被公认的品类定义。suparagent 们对标名单里同时写着 Muse、Grok Bot、Cue 与 Dots——坐标系是共享的。</p>
-    <p><strong>第三，对接类虽小，却最有实用价值。</strong>6 个桥接项目星数都不高，但它们解决的是真实缺口：没有公开 API、没有微信与飞书入口。它们的共同前提是「用户自己的 dot」，这决定了这类工具的上限是个人自动化，而非平台级服务。</p>
+    <p><strong>第二，平替的声量就是品类的共识。</strong>18 个明示对标的开源替代、发布数小时内出现的复刻与 awesome 列表，说明「常驻个人智能体」已从一个产品功能变成一个被公认的品类定义。suparagent 们对标名单里同时写着 Muse、Grok Bot、Cue 与 Dots——坐标系是共享的。</p>
+    <p><strong>第三，对接类虽小，却最有实用价值。</strong>9 个桥接项目星数都不高，但它们解决的是真实缺口：没有公开 API、没有微信与飞书入口。它们的共同前提是「用户自己的 dot」，这决定了这类工具的上限是个人自动化，而非平台级服务。</p>
     <p><strong>第四，时间戳说明一切。</strong>composio-community/open-dot 创建于发布当天 16:34 UTC，CopilotKit/OpenDots 创建于 17:13 UTC，mergisi/awesome-dots 创建于 17:16 UTC，diggerhq/opendots 创建于 17:35 UTC——社区的反应以分钟计。对观察者来说，这类时间戳比星数更能说明一个新品类的热度。顺带坦白：前两个项目是本站首轮检索的漏网之鱼，本次以五个搜索引擎复检全网时才补入——检索方法本身也需要被复检。</p>
     <p><strong>最后，一个总体判断：</strong>Dots 的故事短期内不会在官方仓库里展开，而在三个地方：一是 Plus 档测试会不会转正、二是企业计费（2027-01-14）开启后的采用情况、三是 MCP 连接器这条公开通道会被社区用到什么程度。本站将每日更新，持续跟踪入选项目的星数变化与新项目入选。</p>
 
-    <p class="note">数据来源与方法：GitHub 官方 MCP 连接器多关键词检索（「openai dots」「dots openai」「openai-dots」等，每组取前 30 条；「openai dots」组总命中 161 条，长尾未逐一穷尽）+ org:openai 定向检索（零命中）+ 重点仓库 README 原文核验 + OpenAI 官方公告与公开报道。文中 stars/forks 为 2026-12-01 检索时点数值。个别二手复盘把 DevDay 写成 11 月 24 日，与官方及多家发布日报道不符，本站以 2026-09-29 为准。2026-12-01 晚间，本站以 Exa、Parallel、You.com、Keenable、AnySearch 五个搜索引擎复检全网动态：补入首轮漏检的 CopilotKit/OpenDots（6833★）与 composio-community/open-dot（737★），并据 OpenAI 官方 What's New 与帮助中心更新功能节奏、企业开放与 ChatGPT Wallet 等动态。</p>
+    <p class="note">数据来源与方法：GitHub 官方 MCP 连接器多关键词检索（「openai dots」「dots openai」「openai-dots」等，每组取前 30 条；「openai dots」组总命中 161 条，长尾未逐一穷尽）+ org:openai 定向检索（零命中）+ 重点仓库 README 原文核验 + OpenAI 官方公告与公开报道。文中 stars/forks 为 2026-12-02 检索时点数值。个别二手复盘把 DevDay 写成 11 月 24 日，与官方及多家发布日报道不符，本站以 2026-09-29 为准。2026-12-01 晚间，本站以 Exa、Parallel、You.com、Keenable、AnySearch 五个搜索引擎复检全网动态：补入首轮漏检的 CopilotKit/OpenDots（6833★）与 composio-community/open-dot（737★），并据 OpenAI 官方 What's New 与帮助中心更新功能节奏、企业开放与 ChatGPT Wallet 等动态。2026-12-02 每日更新：刷新全部项目星数（suparagent 与 CopilotKit/OpenDots 各 +10 星），新增入选 6 个项目（Codync 2,579★ 等），涨星推荐由 AnyModelBot 换为 CopilotKit/OpenDots；视频板块新增 3 篇（Threads 动态图解、Blender 短片、Dot 自运营账号），示例视频待补；官方动态复检无新增（org:openai 仍零命中）。</p>
   </article>
 
   <footer>
     <p class="mono">DOTS OBSERVATORY · EST. 2026-12-01</p>
-    <p>数据来源：GitHub 公开检索（2026-12-01 快照）；文中 stars/forks 为检索时点数值，会随时间变化。</p>
+    <p>数据来源：GitHub 公开检索（2026-12-02 快照）；文中 stars/forks 为检索时点数值，会随时间变化。</p>
       <p>本站由 Muse 智能体开发与维护</p>
       <p class="mono"><a href="https://github.com/keaimiao1988/dots-keaimiao-nodeloc-wiki">GitHub</a> · <a href="http://muse-keaimiao.nodeloc.wiki">Muse 生态观测站</a> · <a href="http://cue-keaimiao.nodeloc.wiki">Cue 观测站</a> · <a href="http://xiaodou-keaimiao.nodeloc.wiki">小豆观测站</a> · <a href="http://grokbot-keaimiao.nodeloc.wiki">Grok Bot 观测站</a> · <a href="mailto:dots-keaimiao@keaimiao.link?subject=投稿：">投稿</a></p>
   </footer>
