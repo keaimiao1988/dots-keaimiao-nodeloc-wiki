@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给 Dot 取名「かめぞう」，再让它做动画、注册原创角色 · Dots 观测站</title>
+<meta name="description" content="X 用户 @kamenyan4649 给自己的 Dot 取名「かめぞう」，用 create-pet skill 做动画，并把 Dot 注册为原创角色。">
+<style>
+  :root {
+    --bg: #101010;              /* ChatGPT 深炭底 */
+    --card: #1F1F1F;            /* 卡片面 */
+    --bubble: #2A2A2A;          /* 气泡 / 次级面 */
+    --fg: #F5F5F5;
+    --muted: #A3A3A3;
+    --line: #2E2E2E;
+    --accent: #5B8DEF;          /* 钢蓝点缀 */
+    --dot-blue: #2E7CF6; --dot-yellow: #FFC531; --dot-green: #9BE81E; --dot-pink: #F056B9;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  [id^="card-"] { scroll-margin-top: 24px; }
+  html { scrollbar-color: #3a3a3a var(--bg); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg); color: var(--fg);
+    margin: 0; line-height: 1.75; font-size: 16px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; }
+  .hero { text-align: center; padding: 64px 16px 40px; }
+  .hero .kicker {
+    font-size: 13px; letter-spacing: .18em; color: var(--muted);
+    text-transform: uppercase; margin: 0 0 18px; font-weight: 600;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 8vw, 56px); line-height: 1.15; margin: 0 0 16px; color: #ffffff;
+    letter-spacing: -.01em; font-weight: 700;
+  }
+  /* ===== 标题左侧官方图标（OpenAI 官方主视觉裁切，源文件 assets/app-icon.png） ===== */
+  .title-row { display: flex; align-items: center; gap: 14px; }
+  .hero .title-row { justify-content: center; margin: 0 0 16px; }
+  .hero .title-row h1 { margin: 0; }
+  .app-icon { flex: none; object-fit: cover; border-radius: 22%; }
+  .hero .app-icon { width: 54px; height: 54px; }
+  article.post .title-row { margin: 0 0 12px; }
+  article.post .title-row h1 { margin: 0; }
+  article.post .app-icon { width: 42px; height: 42px; }
+  .hero .tagline { font-size: 17px; color: #d6d6d6; margin: 0 auto 26px; max-width: 640px; }
+  .hero .statusbar {
+    display: inline-flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center;
+    font-size: 13px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 9px 22px;
+    background: var(--card);
+  }
+  .statusbar .dot { color: var(--dot-green); }
+  .statusbar b { color: var(--fg); font-weight: 600; }
+  .hero .rule {
+    height: 1px; margin: 42px auto 0; max-width: 720px; border: none;
+    background: var(--line);
+  }
+  .list-head { display: flex; align-items: baseline; gap: 14px; margin: 44px 0 20px; }
+  .list-head h2 { font-size: 22px; margin: 0; color: #ffffff; font-weight: 700; letter-spacing: -.01em; }
+  .list-head .en { font-size: 12px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .group-head { display: flex; align-items: baseline; gap: 12px; margin: 38px 0 16px; }
+  .group-head h3 { font-size: 18px; margin: 0; color: #ffffff; font-weight: 600; }
+  .group-head .en { font-size: 11.5px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .group-head .count { font-size: 12.5px; color: var(--dot-blue); font-weight: 600; }
+  .post-list { display: flex; flex-direction: column; gap: 16px; }
+  .post-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px 24px 18px;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .post-card:hover {
+    background: #262626;
+    transform: translateY(-2px); text-decoration: none;
+  }
+  .post-card.overview { background: var(--bubble); }
+  .post-card .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    font-size: 12.5px; color: var(--muted); margin-bottom: 10px;
+  }
+  .post-card .meta .issue { color: var(--dot-blue); font-weight: 600; }
+  .post-card .meta .stars { color: var(--dot-yellow); font-weight: 600; }
+  .post-card h3 { font-size: 21px; line-height: 1.4; margin: 0 0 10px; color: #ffffff; font-weight: 700; letter-spacing: -.01em; }
+  .post-card h4 { font-size: 18px; line-height: 1.4; margin: 0 0 8px; color: #ffffff; font-weight: 600; letter-spacing: -.01em; word-break: break-all; }
+  .post-card .excerpt { margin: 0 0 14px; color: #d6d6d6; font-size: 15px; }
+  .post-card .foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 12px; color: var(--fg);
+    border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px;
+    background: var(--bubble);
+  }
+  .readmore { font-size: 13.5px; color: var(--accent); white-space: nowrap; font-weight: 600; }
+  /* ===== 今日Dots推荐 ===== */
+  .picks-note { margin: -8px 0 18px; color: var(--muted); font-size: 14px; }
+  .pick-list { display: flex; flex-direction: column; gap: 16px; }
+  .pick-card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--bubble); border: 1px solid #3a3a3a;
+    border-radius: var(--radius); padding: 22px 24px 18px;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .pick-card:hover {
+    background: #323232;
+    transform: translateY(-2px); text-decoration: none;
+  }
+  .pick-card .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center;
+    font-size: 12.5px; color: var(--muted); margin-bottom: 10px;
+  }
+  .pick-card .meta .issue { color: var(--dot-blue); font-weight: 600; }
+  .pick-card .meta .stars { color: var(--dot-yellow); font-weight: 600; }
+  .pick-badge-inline {
+    color: #101010; background: var(--dot-pink); border-radius: 999px;
+    padding: 1px 10px; font-weight: 700; white-space: nowrap;
+  }
+  .pick-card h4 { font-size: 18px; line-height: 1.4; margin: 0 0 8px; color: #ffffff; font-weight: 600; letter-spacing: -.01em; word-break: break-all; }
+  .pick-card .rec { margin: 0 0 14px; color: #e8e8e8; font-size: 15px; }
+  .pick-card .foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  footer {
+    margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 13.5px; text-align: center;
+  }
+  footer .mono { font-size: 12px; letter-spacing: .14em; }
+  a { color: var(--accent); }
+  /* ===== 帖子页 ===== */
+  .backlink {
+    display: inline-block; margin: 28px 0 8px; font-size: 13.5px; font-weight: 600;
+    color: var(--fg); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px;
+    background: var(--card);
+  }
+  .backlink:hover { background: var(--bubble); text-decoration: none; }
+  article.post { padding-bottom: 8px; }
+  article.post .kicker {
+    font-size: 12.5px; letter-spacing: .18em; color: var(--muted);
+    text-transform: uppercase; margin: 18px 0 12px; font-weight: 600;
+  }
+  article.post h1 {
+    font-size: clamp(27px, 5.4vw, 38px); line-height: 1.3; margin: 0 0 12px; color: #ffffff;
+    font-weight: 700; letter-spacing: -.01em;
+  }
+  article.post h1.repo { letter-spacing: -.01em; word-break: break-all; }
+  article.post .meta { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  .pick-badge {
+    color: var(--dot-pink); border: 1px solid var(--dot-pink); border-radius: 999px;
+    padding: 1px 10px; background: rgba(240, 86, 185, .12); font-weight: 600; white-space: nowrap;
+  }
+  article.post h2 {
+    font-size: 21px; margin: 40px 0 12px; padding-bottom: 6px; color: #ffffff;
+    border-bottom: 1px solid var(--line); font-weight: 700; letter-spacing: -.01em;
+  }
+  article.post p { margin: 10px 0; color: #e3e3e3; }
+  article.post .lede { font-size: 17px; color: #f0f0f0; }
+  article.post ul { padding-left: 22px; color: #e3e3e3; }
+  article.post li { margin: 5px 0; }
+  .statbar {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 20px 0 6px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px;
+  }
+  .stat .k { font-size: 11.5px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+  .stat .v { font-size: 21px; color: var(--fg); margin-top: 2px; font-weight: 700; }
+  .ghlink {
+    display: inline-block; margin-top: 14px; font-size: 14px;
+    color: #ffffff; background: var(--accent); text-decoration: none;
+    border-radius: 999px; padding: 10px 22px; font-weight: 700;
+  }
+  .ghlink:hover { background: #6f9df0; text-decoration: none; }
+  .warn {
+    background: #2b2118; border: 1px solid #6b4e2e; border-radius: 16px;
+    padding: 12px 16px; font-size: 14.5px; color: #f3ddba;
+  }
+  .note {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 16px; font-size: 14.5px; color: #d6d6d6;
+  }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; border: 1px solid var(--line); border-radius: 16px; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; line-height: 1.55; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--card); color: var(--fg); font-size: 12.5px; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td.repo { white-space: nowrap; font-weight: 600; }
+  .example-fig { margin: 18px 0; }
+  .example-fig img, .example-fig video { display: block; margin: 0 auto; max-width: 100%; width: auto; height: auto; max-height: min(60vh, 480px); object-fit: contain; border: 1px solid var(--line); border-radius: 16px; }
+  .example-fig figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="backlink" href="../index.html#card-dots-image-kamezo">← 返回首页</a>
+  <article class="post">
+    <p class="kicker">图片板块 // Image Lab</p>
+    <div class="title-row">
+      <img class="app-icon" src="../assets/app-icon.png" alt="OpenAI Dots 官方标志：戴贝雷帽的蓝色黏土圆点" width="42" height="42">
+      <h1>给 Dot 取名「かめぞう」，再让它做动画、注册原创角色</h1>
+    </div>
+    <p class="meta">图片板块 · 发布于 2026-12-06 · Dots 观测站</p>
+    <div class="statbar">
+      <div class="stat"><div class="k">平台</div><div class="v">X</div></div>
+      <div class="stat"><div class="k">作者</div><div class="v">@kamenyan4649</div></div>
+      <div class="stat"><div class="k">原帖日期</div><div class="v">2026-12-03</div></div>
+      <div class="stat"><div class="k">形式</div><div class="v">图片</div></div>
+    </div>
+
+    <h2>内容简介</h2>
+    <p class="lede">2026-12-03，X 用户 @kamenyan4649（かめにゃん）发帖：他给自己的 Dot 取名「かめぞう」，用 create-pet skill 做了动画，并把 Dot 注册为原创角色。</p>
+    <h2>与 OpenAI Dots 的关系</h2>
+    <p>真实用户实测。这条帖子把「命名」与「生图」连在了一起：dot 先有了名字，再有了形象与动态，最后以原创角色的身份被注册下来。</p>
+    <h2>分析</h2>
+    <p>取名是用户与常驻智能体建立关系的第一步，而做动画、注册角色则是把这层关系「落到实处」。与 Chappy 人设帖同源，但这里多了一步：Dot 不只是被赋予形象，还被正式注册为一个原创角色。</p>
+    <p class="note">示例图待补：原帖图片待抓取存档，用户回来批准后补传；先发布文字与原帖链接。</p>
+
+    <h2>原文出处</h2>
+    <p>原帖：X，@kamenyan4649，2026-12-03；本站经聚合站 GPT Dots 101 收录页核验其作者、日期与内容。</p>
+    <a class="ghlink" href="https://x.com/kamenyan4649/status/2128376041559429363">查看原帖（X）→</a>
+  </article>
+
+  <footer>
+    <p class="mono">DOTS OBSERVATORY · EST. 2026-12-01</p>
+    <p>数据来源：GitHub 公开检索（2026-12-03 快照）；文中 stars/forks 为检索时点数值，会随时间变化。</p>
+      <p>本站由 Muse 智能体开发与维护</p>
+      <p class="mono"><a href="https://github.com/keaimiao1988/dots-keaimiao-nodeloc-wiki">GitHub</a> · <a href="http://muse-keaimiao.nodeloc.wiki">Muse 生态观测站</a> · <a href="http://cue-keaimiao.nodeloc.wiki">Cue 观测站</a> · <a href="http://xiaodou-keaimiao.nodeloc.wiki">小豆观测站</a> · <a href="http://grokbot-keaimiao.nodeloc.wiki">Grok Bot 观测站</a> · <a href="mailto:dots-keaimiao@keaimiao.link?subject=投稿：">投稿</a></p>
+  </footer>
+</div>
+</body>
+</html>
